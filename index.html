@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DaZ-Vokabelquiz A2 – Meine Wörter 10</title>
+<meta name="claude:search" content="Interaktives Vokabelquiz für Deutsch als Zweitsprache auf Niveau A2 mit 69 Multiple-Choice-Fragen zu Artikeln, Perfekt, Ernährung, Schule, Beruf und Gastfamilie. Handyfreundlich, mit Sofort-Feedback, Kurzrunde oder alle Fragen. Ähnlich wie Kahoot oder Quizlet.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#5b657a;--accent:#3b6ef5;--btxt:#fff;--ok:#1f9d55;--okbg:#e3f6ea;--bad:#d64545;--badbg:#fde8e8;--line:#dfe3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1c212d;--text:#eef1f8;--muted:#a3adc2;--accent:#7b9cff;--btxt:#10131a;--ok:#4cc380;--okbg:#17342466;--bad:#ff7b7b;--badbg:#3a1b1b66;--line:#2e3548}}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1c212d;--text:#eef1f8;--muted:#a3adc2;--accent:#7b9cff;--btxt:#10131a;--ok:#4cc380;--okbg:#17342466;--bad:#ff7b7b;--badbg:#3a1b1b66;--line:#2e3548}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+main{max-width:520px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+h1{font-size:1.4rem;margin:0 0 8px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:6px}
+.topic{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.8rem;color:var(--muted);margin-bottom:10px}
+.q{font-size:1.2rem;font-weight:600;margin:0 0 16px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:1.05rem;color:var(--text);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;min-height:52px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{margin:6px 0 14px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.btn{display:block;font:inherit;font-weight:600;color:var(--btxt);background:var(--accent);border:0;border-radius:12px;padding:14px 20px;width:100%;cursor:pointer;min-height:52px;margin-bottom:10px}
+.btn.alt{background:var(--card);color:var(--text);border:2px solid var(--line)}
+.big{font-size:3rem;text-align:center;margin:8px 0}
+.score{font-size:1.6rem;font-weight:700;text-align:center;margin:0 0 6px}
+p.c{text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<main><div class="card" id="app"></div></main>
+<script>
+var C={A:"Artikel",S:"Sätze",W:"Wortschatz",G:"Gegensätze",E:"Ernährung",B:"Schule & Beruf"};
+var D=[
+"A|___ Schulweg ist kurz.|Der|Die|Das",
+"A|___ Klima in Deutschland ist mild.|Das|Der|Die",
+"A|___ Angst ist ein starkes Gefühl.|Die|Der|Das",
+"A|___ Balkon ist sonnig.|Der|Die|Das",
+"A|___ Gleis 7 ist leer.|Das|Der|Die",
+"A|___ Heimweh ist nicht schön.|Das|Der|Die",
+"A|___ Referat dauert zehn Minuten.|Das|Der|Die",
+"A|___ Unterschrift steht unten.|Die|Der|Das",
+"A|___ Gebirge ist hoch.|Das|Der|Die",
+"A|___ Wüste ist heiß und trocken.|Die|Der|Das",
+"A|___ Zucker ist süß.|Der|Die|Das",
+"A|___ Branche wächst.|Die|Der|Das",
+"A|___ Vitamin C ist gesund.|Das|Der|Die",
+"S|Ich habe lange auf dem Stuhl ___.|gesessen|gesitzt|gesetzt|sitzen – hat gesessen",
+"S|Er hat das Glas auf den Tisch ___.|gestellt|gestanden|gestehen|stellen – hat gestellt",
+"S|Das Buch hat auf dem Tisch ___.|gelegen|gelegt|geliegt|liegen – hat gelegen (Wo?)",
+"S|Sie hat das Heft auf den Tisch ___.|gelegt|gelegen|gelogen|legen – hat gelegt (Wohin?)",
+"S|Die Vase hat im Regal ___.|gestanden|gestellt|gestehen|stehen – hat gestanden (Wo?)",
+"S|Ich habe das Bild an die Wand ___.|gehängt|gehangen|gehängen|hängen mit Objekt: hat gehängt",
+"S|Das Bild hat lange an der Wand ___.|gehangen|gehängt|gehängen|hängen ohne Objekt: hat gehangen",
+"S|Ich habe die Prüfung ___!|bestanden|bestehen|bestehet|bestehen – hat bestanden",
+"S|Sie hat den Text kurz ___.|zusammengefasst|gezusammenfasst|zusammenfasst|zusammenfassen – hat zusammengefasst",
+"S|Obst ___ viele Vitamine.|enthält|enthalt|enthaltet|enthalten – er/sie/es enthält",
+"S|Wir ___ morgen nach Hause zurück.|fahren|fahrt|gefahren|zurückfahren: Wir fahren … zurück.",
+"S|Ich ___ morgen ein Referat.|halte|sitze|lege|ein Referat halten",
+"S|Ich ___ morgen meine Gruppenarbeit vor der Klasse.|präsentiere|schütze|bestehe",
+"S|Die Mutter will das Baby ___.|beruhigen|besprechen|bestehen",
+"S|Wir ___ die Hausaufgaben in der Klasse.|besprechen|beruhigen|schützen",
+"S|Es gibt keine Kartoffeln, ___ Reis.|sondern|aber|weil|nicht/kein … sondern",
+"S|Im Winter ist es nicht nur kalt, ___ auch dunkel.|sondern|oder|denn|nicht nur … sondern auch",
+"S|Ich lege das Heft auf ___ Tisch.|den|dem|der|Wohin? → Akkusativ: auf den Tisch",
+"S|Vitamine ___ uns vor Krankheiten.|schützen|enthalten|bestehen",
+"W|Was bedeutet „vielleicht“?|Es ist möglich.|Es ist sicher.|Es ist verboten.",
+"W|„Das macht doch nichts.“ bedeutet:|Das ist nicht schlimm.|Das ist sehr teuer.|Ich habe nichts gemacht.",
+"W|„Mach dir keine Sorgen!“ bedeutet:|Hab keine Angst, es wird gut.|Du musst mehr arbeiten.|Du hast Hunger.",
+"W|„Ich habe keine Ahnung.“ bedeutet:|Ich weiß es nicht.|Ich habe keine Zeit.|Ich habe Hunger.",
+"W|„Es hat geklappt!“ bedeutet:|Es hat gut funktioniert.|Es war kaputt.|Es war zu spät.",
+"W|Wer „allein ist“, …|ist ohne andere Menschen.|ist mit Freunden zusammen.|ist krank.",
+"W|Wer „offen sein“ will, …|sagt ehrlich, was er denkt.|schließt die Tür.|ist müde.",
+"W|Alle Schüler tragen die gleiche …|Schuluniform|Unterschrift|Pyramide",
+"W|Der Weg von zu Hause zur Schule ist der …|Schulweg|Verkehr|Balkon",
+"W|Viele Autos fahren auf der Straße. Das ist der …|Verkehr|Ausweis|Hauptteil",
+"W|Das Wetter in einem Land über viele Jahre ist das …|Klima|Gleis|Referat",
+"W|Am Flughafen braucht man einen …|Ausweis|Balkon|Steckbrief",
+"W|Am Bahnhof fährt der Zug von einem … ab.|Gleis|Balkon|Fehler",
+"W|Hier fahren die Busse ab: der …|Busbahnhof|Balkon|Steckbrief",
+"W|Der Vater in der Gastfamilie ist der …|Gastvater|Gastland|Gasthaus",
+"W|Ein Gasthaus ist ein …|Restaurant|Zimmer|Schule",
+"W|Die Menschen sind sehr nett zu Gästen. Das ist …|Gastfreundlichkeit|Heimweh|Dunkelheit",
+"W|Ich vermisse mein Heimatland sehr. Ich habe …|Heimweh|Hunger|Fieber",
+"G|Das Gegenteil von „wunderschön“ ist …|schrecklich|positiv|lebendig",
+"G|Das Gegenteil von „positiv“ ist …|negativ|ideal|richtig",
+"G|Das Gegenteil von „lebendig“ ist …|langweilig|wunderschön|mittelgroß",
+"G|Das Gegenteil von „richtig“ ist …|falsch|offen|sicher",
+"G|Das Gegenteil von „in der Stadt“ ist …|auf dem Land|im Haus|am Bahnhof",
+"E|Was man isst und trinkt, ist die …|Ernährung|Erfahrung|Energie|Vorsicht: Ernährung ≠ Erfahrung!",
+"E|Obst und Gemüse sind …|gesund|komisch|dunkel",
+"E|Brot macht man aus …|Getreide|Öl|Zucker",
+"E|Käse und Joghurt sind …|Milchprodukte|Mineralstoffe|Getreide",
+"E|Fleisch und Eier enthalten viel …|Eiweiß|Zucker|Vitamin",
+"E|Die … zeigt, was man oft oder selten essen soll.|Ernährungspyramide|Wüste|Einleitung",
+"E|„Hähnchen“ ist das Fleisch von einem …|Huhn|Schwein|Fisch",
+"B|Nach der 10. Klasse bekommt man einen …|Schulabschluss|Ausweis|Steckbrief",
+"B|Man lernt einen Beruf im Betrieb und in der Berufsschule: die …|Ausbildung|Gastronomie|Branche",
+"B|Restaurants und Cafés gehören zur …|Gastronomie|Technik|Hochschule",
+"B|Geschäfte, die an Kunden verkaufen: der …|Einzelhandel|Steckbrief|Hauptteil",
+"B|Wer übersetzt gesprochene Sprache? Der …|Dolmetscher|Bankkaufmann|Steckbrief",
+"B|Der Anfang eines Referats ist die …|Einleitung|Unterschrift|Lage",
+"B|Sprich bitte ___! Ich verstehe dich nicht.|deutlich|dunkel|komisch"
+].map(function(s){var p=s.split("|");return{c:C[p[0]],q:p[1],a:p[2],w:[p[3],p[4]],n:p[5]||""}});
+var app=document.getElementById("app"),Q=[],i=0,score=0;
+function shuf(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t}return a}
+function start(){app.innerHTML='<div class="big">📝</div><h1>DaZ-Vokabelquiz A2</h1><p>Wörter aus „Meine Wörter 10“. Tippe auf die richtige Antwort. Du schaffst das! 💪</p><button class="btn" id="k">Kurzrunde (15 Fragen)</button><button class="btn alt" id="a">Alle Fragen ('+D.length+')</button>';
+document.getElementById("k").onclick=function(){run(15)};document.getElementById("a").onclick=function(){run(D.length)}}
+function run(n){Q=shuf(D).slice(0,n);i=0;score=0;show()}
+function show(){
+var q=Q[i],o=shuf([{t:q.a,r:1},{t:q.w[0]},{t:q.w[1]}]);
+app.innerHTML='<div class="meta"><span>Frage '+(i+1)+' von '+Q.length+'</span><span>⭐ '+score+'</span></div><div class="bar"><i style="width:'+(i/Q.length*100)+'%"></i></div><span class="topic">'+q.c+'</span><p class="q">'+q.q+'</p><div id="o"></div><div id="f"></div>';
+var box=document.getElementById("o");
+o.forEach(function(x){var b=document.createElement("button");b.className="opt";b.textContent=x.t;b.onclick=function(){answer(b,x,o)};x.el=b;box.appendChild(b)})}
+function answer(b,x,o){
+o.forEach(function(y){y.el.disabled=true;if(y.r)y.el.classList.add("ok")});
+if(x.r){score++}else{b.classList.add("bad")}
+var q=Q[i];
+document.getElementById("f").innerHTML='<div class="fb"><b>'+(x.r?"Richtig! 🎉":"Nicht ganz – das schaffst du! 💡")+'</b><br>Richtig ist: '+q.a+(q.n?'<br><small>'+q.n+'</small>':'')+'</div><button class="btn" id="nx">'+(i<Q.length-1?"Weiter":"Ergebnis ansehen")+'</button>';
+document.getElementById("nx").onclick=function(){i++;i<Q.length?show():end()}}
+function end(){
+var p=score/Q.length,e=p>=.9?"🏆":p>=.6?"🌟":"🌱",m=p>=.9?"Super, fast perfekt!":p>=.6?"Sehr gut gemacht!":"Guter Anfang – übe weiter, du wirst besser!";
+app.innerHTML='<div class="big">'+e+'</div><p class="score">'+score+' von '+Q.length+' richtig</p><p class="c">'+m+'</p><button class="btn" id="re">Nochmal spielen</button>';
+document.getElementById("re").onclick=start}
+start();
+</script>
+</body>
+</html>
